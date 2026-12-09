@@ -1,0 +1,11 @@
+# 上赛季旧项目，保留其独立 Git 仓库
+/dart_vision_jia/
+
+# 原始资料压缩包
+/dart_vision_jia.zip
+/飞镖发射架、.zip
+
+# 编辑器与构建缓存
+.cache/
+build/
+__pycache__/
