@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# Pre-commit hook: reject staged regular text/source/doc files larger than 20,000 bytes
+# (~5,000 tokens at ~4 bytes/token). Skip lockfiles, generated files, build artifacts, and binaries.
+set -euo pipefail
+
+MAX_BYTES=20000
+MAX_TOKENS=5000
+
+should_skip() {
+    local path="$1"
+    local base="${path##*/}"
+
+    # Lockfiles & compile database
+    case "$base" in
+        package-lock.json|pnpm-lock.yaml|yarn.lock|Cargo.lock|poetry.lock|uv.lock|Gemfile.lock|composer.lock|go.sum|*.lock|compile_commands.json)
+            return 0
+            ;;
+    esac
+
+    # Build artifacts, auto-generated files, caches, archives, media, binaries, CAD
+    case "$path" in
+        build/*|*/build/*|dist/*|*/dist/*|bin/*|*/bin/*|.cache/*|*/.cache/*)
+            return 0
+            ;;
+        *.min.js|*.min.css|*.map|*.pb.cc|*.pb.h|*_pb2.py|*.generated.*)
+            return 0
+            ;;
+        *.zip|*.tar|*.gz|*.tgz|*.bz2|*.xz|*.7z|*.rar)
+            return 0
+            ;;
+        *.png|*.jpg|*.jpeg|*.gif|*.webp|*.bmp|*.ico|*.svg|*.pdf|*.avi|*.mp4|*.mkv)
+            return 0
+            ;;
+        *.so|*.so.*|*.a|*.o|*.obj|*.dll|*.exe|*.bin|*.onnx|*.engine|*.trt|*.pt|*.pth|*.pcd|*.stl|*.step|*.stp|*.sldprt|*.sldasm)
+            return 0
+            ;;
+    esac
+
+    return 1
+}
+
+raw_tmp="$(mktemp)"
+numstat_tmp="$(mktemp)"
+cleanup() {
+    rm -f "$raw_tmp" "$numstat_tmp"
+}
+trap cleanup EXIT
+
+if ! git diff --cached --raw -z --no-renames --diff-filter=ACMT > "$raw_tmp"; then
+    printf '[pre-commit] 错误: 枚举暂存文件失败，已中止提交。\n' >&2
+    exit 1
+fi
+
+if ! git diff --cached --numstat -z --no-renames > "$numstat_tmp"; then
+    printf '[pre-commit] 错误: 检查暂存文件二进制属性失败，已中止提交。\n' >&2
+    exit 1
+fi
+
+declare -A is_binary=()
+while IFS= read -r -d '' entry; do
+    if [[ "$entry" == -$'\t'-$'\t'* ]]; then
+        bpath="${entry#-$'\t'-$'\t'}"
+        is_binary["$bpath"]=1
+    fi
+done < "$numstat_tmp"
+
+failed=0
+
+while IFS= read -r -d '' meta; do
+    if ! IFS= read -r -d '' path; then
+        printf '[pre-commit] 错误: 解析暂存条目路径失败，已中止提交。\n' >&2
+        exit 1
+    fi
+
+    read -r _old_mode new_mode _old_oid new_oid _status <<< "$meta"
+
+    # Only check regular files; skip symlinks (120000) and gitlinks (160000)
+    if [[ "$new_mode" != "100644" && "$new_mode" != "100755" ]]; then
+        continue
+    fi
+
+    # Skip binary blobs classified by Git (literal path lookup)
+    if [[ -n "${is_binary[$path]+x}" ]]; then
+        continue
+    fi
+
+    if should_skip "$path"; then
+        continue
+    fi
+
+    if ! size="$(git cat-file -s "$new_oid")"; then
+        printf '[pre-commit] 错误: 读取暂存对象大小失败 (oid=%s, file=%q)，已中止提交。\n' "$new_oid" "$path" >&2
+        exit 1
+    fi
+
+    if (( size > MAX_BYTES )); then
+        tokens=$(( (size + 3) / 4 ))
+        printf '[pre-commit] 拒绝提交: %q 大小为 %d 字节（约 %d token，超过 %d 字节 / 约 %d token 上限）。请按功能拆成几个文件后再提交。\n' \
+            "$path" "$size" "$tokens" "$MAX_BYTES" "$MAX_TOKENS" >&2
+        failed=1
+    fi
+done < "$raw_tmp"
+
+if (( failed != 0 )); then
+    exit 1
+fi

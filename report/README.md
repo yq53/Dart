@@ -1,24 +1,11 @@
-# RM 2027 赛季镖架软件项目文档中心（`report/`）
+# RM 2027 镖架软件项目文档中心（`report/`）
 
-## 一、目录定位
+本目录将项目工程知识库与用户个人笔记分离存放；完整维护权限与检索规范见 [AGENTS.md](../AGENTS.md)。
 
-`report/` 是本工作区用于沉淀项目学习成果、工程分析报告与个人思考记录的文档根目录。目录按**职责与维护权限**拆分为两个独立区域，避免 Agent 自动维护的工程基线与用户个人笔记相互覆盖或混淆。
+| 目录 | 定位 | 入口 |
+|---|---|---|
+| `knowledge/` | Agent 维护的共享项目知识库（已验证工程基线、拆解与规范） | [knowledge/README.md](./knowledge/README.md) |
+| `notes/` | 用户个人笔记本地目录（默认空，仅用户维护，未经授权禁止 Agent 修改） | [notes/](./notes/) |
 
-> 项目级 Agent 检索、维护与 Git 协作规范见 [AGENTS.md](../AGENTS.md)。
-
----
-
-## 二、目录职责与维护权限
-
-| 目录 | 定位与职责 | 维护主体与权限边界 | 访问入口 |
-|---|---|---|---|
-| `knowledge/` | **共享项目知识库**：沉淀经过源码与文件验证的项目工程认知、旧项目拆解、架构与调研基线 | **由 Agent 按任务需要维护**；新增、移动或删除文档时须同步维护各级 `README.md` 索引 | [knowledge/README.md](./knowledge/README.md) |
-| `notes/` | **用户个人笔记**：存放用户的学习笔记、临时想法、草稿与待验证推测 | **仅由用户自行维护**；未经用户明确授权，Agent 不得修改、创建或删除该目录下任何文件；笔记中的想法与推测不得直接视为已确认的工程事实 | [notes/](./notes/) |
-
----
-
-## 三、快速入口
-
-- **按需检索项目工程知识**：从 [共享知识库索引（knowledge/README.md）](./knowledge/README.md) 查表定位具体文档与章节，不默认通读全库。
-- **查阅旧项目拆解专题**：直达 [旧项目拆解导航（knowledge/dismantle/README.md）](./knowledge/dismantle/README.md)。
-- **查阅/编辑个人笔记**：进入 [notes/](./notes/)。
+- 旧项目拆解直达：[knowledge/dismantle/README.md](./knowledge/dismantle/README.md)
+- Git 协作与审批细则：[knowledge/git-workflow.md](./knowledge/git-workflow.md)

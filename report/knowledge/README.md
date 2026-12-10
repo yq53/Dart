@@ -1,19 +1,14 @@
 # 共享项目知识库索引（`report/knowledge/`）
 
-> 返回：[report 入口](../README.md) ｜ 规范：[AGENTS.md](../../AGENTS.md)
+> 返回：[report 入口](../README.md) ｜ 检索与维护规范：[AGENTS.md](../../AGENTS.md)
 
-## 一、使用说明与当前基线
+当前知识基线：旧项目 `dart_vision_jia/`（`main@8c41e7c`）Phase 1.1 只读工程分析 + 项目 Git 协作规范。机械 CAD 压缩包 `飞镖发射架、.zip`（2026-11-22 基线）暂未解压与分析。
 
-- **检索原则**：按当前任务需求查下表，直接打开对应文档与目标章节，**不默认读取整个知识库**。若知识库与当前源码或工作区状态存在冲突，以实际源码和经过验证的事实为准，并记录过期问题。
-- **当前知识范围**：仅覆盖 Phase 1.1 对上一赛季旧项目 `dart_vision_jia/` 的只读工程分析（Git `main@8c41e7c`，工作区含 `.gitignore` 修改与 `compile_commands.json` 类型变更；不含瞄准/发射/制导算法分析与调优）。
-- **暂未纳入知识库**：本赛季机械 CAD 压缩包 `飞镖发射架、.zip`（提供方基线 2026-11-22）尚未解压与分析；暂不提前创建空分类目录。
-
----
-
-## 二、按需检索表
+## 一、按需检索表
 
 | 想了解的信息 | 目标文档 | 定位章节与锚点 | 适用版本 / 限制说明 |
 |---|---|---|---|
+| Git 上下文读取、7 项提交审批清单、权限红线与提交前钩子启用 | `git-workflow.md` | [一、仓库边界与上下文读取](./git-workflow.md#一仓库边界与上下文读取) / [三、提交人工审批流程](./git-workflow.md#三提交人工审批流程) / [五、文件大小提交前钩子](./git-workflow.md#五文件大小提交前钩子githookspre-commit) | 适用于当前工作区所有 Agent 协作任务 |
 | 旧项目整体定位、运行形态与 Git 提交区间 | `dismantle/ProjectOverview.md` | [一、项目定位](./dismantle/ProjectOverview.md#一项目定位) | 基于 `dart_vision_jia` `main@8c41e7c` 静态只读分析 |
 | 语言标准与第三方依赖分级（实际调用 / 仅进入链接 / 遗留） | `dismantle/ProjectOverview.md` | [二、技术栈与依赖](./dismantle/ProjectOverview.md#二技术栈与依赖) | 细分子节索引见 [dismantle/README.md](./dismantle/README.md) |
 | CMake 构建入口、目标结构与已确认构建问题 | `dismantle/ProjectOverview.md` | [三、构建系统概述](./dismantle/ProjectOverview.md#三构建系统概述) | 未执行实际编译；细分子节索引见 [dismantle/README.md](./dismantle/README.md) |
@@ -26,10 +21,9 @@
 | 源码 / 依赖 / 配置 / 测试 / 产物 / 缓存的 10 类归属划分 | `dismantle/DirectoryMap.md` | [四、文件分类总表](./dismantle/DirectoryMap.md#四文件分类总表) | 标注是否参与当前 C++ 构建及 Git 跟踪状态 |
 | 按 P0–P3 分级的文件阅读与跳过优先级 | `dismantle/DirectoryMap.md` | [五、后续分析优先级](./dismantle/DirectoryMap.md#五后续分析优先级) | 指导后续精读范围，避免误读缓存与遗留产物 |
 
----
+## 二、知识文档与分类目录
 
-## 三、知识分类目录
-
-| 分类目录 | 说明 | 入口 |
+| 路径 | 说明 | 入口 |
 |---|---|---|
+| `git-workflow.md` | Git 上下文读取、版本管理与 7 项人工审批细则 | [git-workflow.md](./git-workflow.md) |
 | `dismantle/` | 上一赛季旧视觉项目 `dart_vision_jia/` 的自顶向下拆解与目录导航 | [dismantle/README.md](./dismantle/README.md) |
