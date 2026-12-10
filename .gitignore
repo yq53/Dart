@@ -9,3 +9,6 @@
 .cache/
 build/
 __pycache__/
+
+# vscode配置文件
+.vscode
