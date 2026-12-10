@@ -12,3 +12,6 @@ __pycache__/
 
 # vscode配置文件
 .vscode
+
+# 参考开源项目
+reference
