@@ -2,7 +2,7 @@
 
 > 返回：[report 入口](../README.md) ｜ 检索与维护规范：[AGENTS.md](../../AGENTS.md)
 
-当前知识基线：旧项目 `dart_vision_jia/`（`main@8c41e7c`）Phase 1.1 只读工程分析 + 项目 Git 协作规范。机械 CAD 压缩包 `飞镖发射架、.zip`（2026-11-22 基线）暂未解压与分析。
+当前知识基线：旧项目 `dart_vision_jia/`（`main@8c41e7c`）Phase 1.1 工程概览 + Phase 1.2 端到端数据流与运行逻辑梳理 + 项目 Git 协作规范。机械 CAD 压缩包 `飞镖发射架、.zip`（2026-11-22 基线）暂未解压与分析。
 
 ## 一、按需检索表
 
@@ -20,6 +20,10 @@
 | 单个源码、脚本、配置、测试与第三方库文件职责 | `dismantle/DirectoryMap.md` | [三、主要文件简要说明](./dismantle/DirectoryMap.md#三主要文件简要说明) | 源码 / 运维 / 第三方细分入口见 [dismantle/README.md](./dismantle/README.md) |
 | 源码 / 依赖 / 配置 / 测试 / 产物 / 缓存的 10 类归属划分 | `dismantle/DirectoryMap.md` | [四、文件分类总表](./dismantle/DirectoryMap.md#四文件分类总表) | 标注是否参与当前 C++ 构建及 Git 跟踪状态 |
 | 按 P0–P3 分级的文件阅读与跳过优先级 | `dismantle/DirectoryMap.md` | [五、后续分析优先级](./dismantle/DirectoryMap.md#五后续分析优先级) | 指导后续精读范围，避免误读缓存与遗留产物 |
+| 旧项目端到端数据流图、全链路数据演变总表、生命周期调用链与关键缺陷汇总 | `dismantle/DataFlowOverview.md` | [二、总体端到端数据流图](./dismantle/DataFlowOverview.md#二总体端到端数据流图) / [三、全链路数据形态演变总表](./dismantle/DataFlowOverview.md#三全链路数据形态演变总表) / [五、关键工程发现汇总](./dismantle/DataFlowOverview.md#五关键工程发现汇总) | Phase 1.2 总览入口，含完整待确认问题与源码精读路线 |
+| 相机取图、HSV 检测、6D EKF 多目标跟踪、目标选择、归一化与录像/GUI 旁路 | `dismantle/VisionAndTrackingPipeline.md` | [一、阶段 1：海康相机采集](./dismantle/VisionAndTrackingPipeline.md#一阶段-1海康相机采集与像素转换) / [三、阶段 3：多目标卡尔曼跟踪](./dismantle/VisionAndTrackingPipeline.md#三阶段-3多目标卡尔曼跟踪与轨迹生命周期) / [3.4 跟踪器深层缺陷](./dismantle/VisionAndTrackingPipeline.md#34-已确认的两个跟踪器深层逻辑缺陷) | 逐阶段说明输入/处理/字段变化/输出与两处已确认跟踪逻辑缺陷 |
+| 全部 4~5 个线程职责、并行依赖图、`ThreadSafeQueue` 与无锁并发风险 | `dismantle/ConcurrencyAndThreading.md` | [一、全部线程全景与职责表](./dismantle/ConcurrencyAndThreading.md#一全部线程全景与职责表) / [三、线程间传递机制](./dismantle/ConcurrencyAndThreading.md#三线程间传递机制与队列内容剖析) / [四、并发风险清单](./dismantle/ConcurrencyAndThreading.md#四共享状态同步边界与并发风险清单) | 涵盖串口回调无锁竞态、全局 HSV 竞态与退出阻塞盲区 |
+| 8B `SendDartCmdData` 发送链、2B `ReceiveFrame` 模式闭环与 Boost.Asio 重连 | `dismantle/SerialInterfaceProtocol.md` | [二、上位机 → 下位机发送链](./dismantle/SerialInterfaceProtocol.md#二上位机--下位机实际发送的数据与完整调用链) / [三、下位机 → 上位机反馈闭环](./dismantle/SerialInterfaceProtocol.md#三下位机--上位机接收数据与反馈控制闭环) / [四、实际使用 vs 未使用接口](./dismantle/SerialInterfaceProtocol.md#四实际使用接口-vs-仅定义未使用遗留接口对照表) | 严格区分实际发送/接收与未使用的结构体、字段及废弃测试 API |
 
 ## 二、知识文档与分类目录
 

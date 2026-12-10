@@ -5,12 +5,16 @@
 ## 一、专题范围与限制
 
 - **分析对象**：工作区下的旧视觉项目 `dart_vision_jia/`（Git 分支 `main`，最新提交 `8c41e7c`）。
-- **知识定位**：Phase 1.1 自顶向下只读工程分析，聚焦项目结构、技术栈、构建系统、通用模块职责与边界风险。
-- **范围限制**：不包含面向实际瞄准、发射或制导的算法分析、推导与调优；未执行编译、运行或硬件联调。
+- **知识定位**：
+  - **Phase 1.1**：自顶向下只读工程分析（项目结构、技术栈、构建系统、通用模块职责与边界风险）。
+  - **Phase 1.2**：端到端数据流与运行逻辑梳理（相机采集 → 检测 → 跟踪 → 目标选择 → 串口收发全链路、数据结构演变、线程并发依赖与接口协议）。
+- **范围限制**：仅作静态源码学习与架构梳理，不修改旧项目源码/配置，不执行编译、运行或算法调优。
 
 ---
 
 ## 二、专题检索入口
+
+### 2.1 Phase 1.1：工程概览与目录导航
 
 | 检索主题 | 对应文档 | 精确章节入口 |
 |---|---|---|
@@ -25,9 +29,32 @@
 | **文件分类与构建/Git 归属** | `DirectoryMap.md` | [四、文件分类总表](./DirectoryMap.md#四文件分类总表) |
 | **后续精读顺序与优先级** | `ProjectOverview.md` / `DirectoryMap.md` | [七、推荐的后续源码阅读顺序](./ProjectOverview.md#七推荐的后续源码阅读顺序) · [五、后续分析优先级](./DirectoryMap.md#五后续分析优先级) |
 
+### 2.2 Phase 1.2：端到端数据流与运行逻辑
+
+| 检索主题 | 对应文档 | 精确章节入口 |
+|---|---|---|
+| **总体端到端数据流图与数据演变总表** | `DataFlowOverview.md` | [二、总体端到端数据流图](./DataFlowOverview.md#二总体端到端数据流图) · [三、全链路数据形态演变总表](./DataFlowOverview.md#三全链路数据形态演变总表) |
+| **启动、主循环与退出核心调用链** | `DataFlowOverview.md` | [四、启动、主循环与退出核心调用链](./DataFlowOverview.md#四启动主循环与退出核心调用链) |
+| **核心异常、未使用项、待确认问题与源码阅读路线** | `DataFlowOverview.md` | [五、关键工程发现汇总](./DataFlowOverview.md#五关键工程发现汇总) · [六、待确认问题清单](./DataFlowOverview.md#六待确认问题清单需向学长--电控核实) · [七、建议优先阅读的源码路线](./DataFlowOverview.md#七建议优先阅读的源码路线) |
+| **海康相机采集、像素转换与采集异常** | `VisionAndTrackingPipeline.md` | [一、阶段 1：海康相机采集与像素转换](./VisionAndTrackingPipeline.md#一阶段-1海康相机采集与像素转换) |
+| **HSV 预处理、轮廓提取与 `GreenLight` 字段** | `VisionAndTrackingPipeline.md` | [二、阶段 2：图像预处理与绿灯候选提取](./VisionAndTrackingPipeline.md#二阶段-2图像预处理与绿灯候选提取) |
+| **6D EKF 多目标跟踪、状态机与两处深层缺陷** | `VisionAndTrackingPipeline.md` | [三、阶段 3：多目标卡尔曼跟踪与轨迹生命周期](./VisionAndTrackingPipeline.md#三阶段-3多目标卡尔曼跟踪与轨迹生命周期) · [3.4 已确认的两个跟踪器深层逻辑缺陷](./VisionAndTrackingPipeline.md#34-已确认的两个跟踪器深层逻辑缺陷) |
+| **目标选择策略、坐标归一化与 GUI/录像/日志旁路** | `VisionAndTrackingPipeline.md` | [四、阶段 4：目标选择与归一化坐标转换](./VisionAndTrackingPipeline.md#四阶段-4目标选择与归一化坐标转换) · [五、旁路消费：状态叠加、GUI、异步录像与运行日志](./VisionAndTrackingPipeline.md#五旁路消费状态叠加gui异步录像与运行日志) |
+| **进程全部线程职责与并行依赖图** | `ConcurrencyAndThreading.md` | [一、全部线程全景与职责表](./ConcurrencyAndThreading.md#一全部线程全景与职责表) · [二、线程并行关系与数据依赖图](./ConcurrencyAndThreading.md#二线程并行关系与数据依赖图) |
+| **`ThreadSafeQueue` 机制与 4 条跨线程通道内容** | `ConcurrencyAndThreading.md` | [三、线程间传递机制与队列内容剖析](./ConcurrencyAndThreading.md#三线程间传递机制与队列内容剖析) |
+| **共享状态、无锁竞态与退出阻塞盲区** | `ConcurrencyAndThreading.md` | [四、共享状态、同步边界与并发风险清单](./ConcurrencyAndThreading.md#四共享状态同步边界与并发风险清单) |
+| **串口参数与 Boost.Asio 断线重连状态机** | `SerialInterfaceProtocol.md` | [一、串口物理参数与 Boost.Asio 驱动状态机](./SerialInterfaceProtocol.md#一串口物理参数与-boostasio-驱动状态机) |
+| **8B `SendDartCmdData` 协议与发送调用链** | `SerialInterfaceProtocol.md` | [二、上位机 → 下位机：实际发送的数据与完整调用链](./SerialInterfaceProtocol.md#二上位机--下位机实际发送的数据与完整调用链) |
+| **2B `ReceiveFrame` 接收链路与模式切换影响矩阵** | `SerialInterfaceProtocol.md` | [三、下位机 → 上位机：接收数据与反馈控制闭环](./SerialInterfaceProtocol.md#三下位机--上位机接收数据与反馈控制闭环) |
+| **实际使用 vs 未使用接口对照与电控待确认项** | `SerialInterfaceProtocol.md` | [四、实际使用接口 vs 仅定义未使用/遗留接口对照表](./SerialInterfaceProtocol.md#四实际使用接口-vs-仅定义未使用遗留接口对照表) · [五、待向电控 / 学长确认的接口问题](./SerialInterfaceProtocol.md#五待向电控--学长确认的接口问题) |
+
 ---
 
 ## 三、现有文档与建议阅读顺序
 
-1. [ProjectOverview.md](./ProjectOverview.md) — 先建立整体工程视图、技术依赖、构建现状、多线程拓扑与待确认问题清单。
-2. [DirectoryMap.md](./DirectoryMap.md) — 再对照目录树、逐文件说明与 P0–P3 优先级定位下一阶段需要精读的文件。
+1. [ProjectOverview.md](./ProjectOverview.md) — Phase 1.1：先建立整体工程视图、技术依赖、构建现状与目录定位。
+2. [DirectoryMap.md](./DirectoryMap.md) — Phase 1.1：对照目录树、逐文件说明与 P0–P3 阅读优先级。
+3. [DataFlowOverview.md](./DataFlowOverview.md) — Phase 1.2 总览：串联相机到串口的端到端数据流图、演变总表、生命周期调用链与关键发现。
+4. [VisionAndTrackingPipeline.md](./VisionAndTrackingPipeline.md) — Phase 1.2 专题：深入图像采集、HSV 检测、6D EKF 跟踪、目标选择与旁路消费。
+5. [ConcurrencyAndThreading.md](./ConcurrencyAndThreading.md) — Phase 1.2 专题：深入 4~5 个线程的并行关系、队列机制、无锁竞态与退出等待边界。
+6. [SerialInterfaceProtocol.md](./SerialInterfaceProtocol.md) — Phase 1.2 专题：深入 8B 发送帧、2B 接收帧、坐标系单位、重连状态机与电控待确认项。
